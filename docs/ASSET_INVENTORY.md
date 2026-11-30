@@ -70,7 +70,7 @@ Library previews: compose die/hand/tile/board symbols from shared components; v0
 | Texas 42 | dominoes/back, trick table, auction/marks panel and team labels |
 | Pitch | same card faces/back, trick table, auction/trump and team labels |
 
-Shared components (not extra authored assets): buttons, nav, modal, turn header, seat cards, scorecard, action bar, legal target indicator, tutorial, private handoff, game preview tiles, filtered move log, card hand, dice tray, tile row, trick zone, graph renderer and result screen. 19 listed component families, reuse not one asset per game. All dynamic text via UI labels. No seven unique environments, character art, portraits, animation sprite sheets, physics assets or duplicate themed decks required. 
+Shared components (not extra authored assets): buttons, nav, modal, turn header, seat cards, scorecard, action bar, legal target indicator, tutorial, private handoff, game preview tiles, filtered move log, card hand, dice tray, tile row, trick zone, graph renderer and result screen. 18 listed component families, reuse not one asset per game. All dynamic text via UI labels. No seven unique environments, character art, portraits, animation sprite sheets, physics assets or duplicate themed decks required. 
 
 ## 5. Production conventions and budgets
 - Lowercase snake/kebab naming exactly as inventory, stable IDs independent of filenames. SVG viewBox explicit, no external resources/fonts/scripts or filters unsupported by Godot; convert wordmark outlines only with license permission and include accessible title separately. If rasterization needed, export sRGB straight alpha PNG, transparent bounds, no baked backdrop; check halo at dark and ivory background. Materials seamless and opaque, no visible seams.
