@@ -1,0 +1,43 @@
+name: Foundation CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: foundation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Godot and templates
+        run: bash tools/install_godot.sh --templates
+      - name: Import, test and headless launch
+        run: bash tools/validate.sh
+      - name: Prepare Android SDK and debug signing
+        run: bash tools/prepare_android.sh
+      - name: Export and verify packages
+        run: bash tools/package_builds.sh
+      - name: Upload Windows portable and Android APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: agn-v0.0D-platform-builds
+          path: dist/artifacts/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload validation logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: agn-foundation-logs
+          path: dist/logs/
+          if-no-files-found: warn
+          retention-days: 14

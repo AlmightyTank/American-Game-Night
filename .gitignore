@@ -1,0 +1,12 @@
+app/.godot/
+app/.import/
+app/export_credentials.cfg
+app/android/
+dist/
+build/
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+*.log
+.DS_Store
